@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1796614933 source:e:\tugas kuliah\semester 3\struktur data\tubes\musicplaylist\main.cpp
+	<iostream>
+	"Playlist.h"
+
+1796614880 e:\tugas kuliah\semester 3\struktur data\tubes\musicplaylist\playlist.h
+	<iostream>
+
+1796614948 source:e:\tugas kuliah\semester 3\struktur data\tubes\musicplaylist\playlist.cpp
+	"Playlist.h"
+	<iostream>
+
