@@ -23,6 +23,7 @@ struct elmPlaylist {
     adrPlaylist next;
     adrPlaylist prev;
     adrMusic firstMusic;
+    adrMusic lastMusic;
 };
 
 struct elmMusic {
@@ -44,6 +45,10 @@ adrMusic createElmMusic (string nama, string genre, string author);
 void addPlaylist (listPlaylist &L, adrPlaylist p);
 void addMusic (listPlaylist L, adrPlaylist p, adrMusic q, string nama);
 adrPlaylist searchPlaylist (listPlaylist L, string nama);
+adrMusic searchMusic (listPlaylist L, string nama);
 void displayPlaylist (listPlaylist L);
+void deleteMusic (adrPlaylist q, string namaMusic);
+void deletePlaylist (listPlaylist &L, string namaPlaylist);
+
 
 #endif // PLAYLIST_H_INCLUDED
