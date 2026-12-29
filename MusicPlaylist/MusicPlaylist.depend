@@ -10,13 +10,16 @@
 	"Playlist.h"
 	<iostream>
 
-1797585946 source:c:\users\pongo\kuliah\semester 3\strukturdata\tubes\music-playlis---mll-representation\musicplaylist\main.cpp
+1798580861 source:c:\users\pongo\kuliah\semester 3\strukturdata\tubes\music-playlis---mll-representation\musicplaylist\main.cpp
 	<iostream>
 	<string>
+	<vector>
+	<algorithm>
 	"Playlist.h"
 
-1797583390 c:\users\pongo\kuliah\semester 3\strukturdata\tubes\music-playlis---mll-representation\musicplaylist\playlist.h
+1798580948 c:\users\pongo\kuliah\semester 3\strukturdata\tubes\music-playlis---mll-representation\musicplaylist\playlist.h
 	<iostream>
+	<string>
 
 1797584481 source:c:\users\pongo\kuliah\semester 3\strukturdata\tubes\music-playlis---mll-representation\musicplaylist\playlist.cpp
 	"Playlist.h"
