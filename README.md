@@ -1,4 +1,4 @@
-# Music-Playlis-MLL-Representation
+# Music-Playlist-MLL-Representation
 
 This Repository is intended for a college assignment.
 
@@ -11,6 +11,7 @@ Bagus : - ADT
         - MLL Diagram
         - CPP Code implementation (SearchMusic - PlaySelectedMusic)
         - Report
+
 Glenn : - Menu and Main program
         - CPP Code Implementation (createPlaylist - addMusic)
         - Report
