@@ -64,7 +64,6 @@ void addMusic (listPlaylist L, adrPlaylist p, adrMusic q, string nama) {
             q->prev = p->lastMusic;
             p->lastMusic = q;
         }
-        cout << "Music berhasil ditambahkan!";
     }
 }
 
@@ -79,19 +78,50 @@ adrPlaylist searchPlaylist (listPlaylist L, string nama) {
     return nullptr;
 }
 
-adrMusic searchMusic (listPlaylist L, string nama) {
+adrMusic searchMusic (listPlaylist L, adrPlaylist p, string namaMusic) {
+    adrMusic q = p->firstMusic;
+        while (q != nullptr) {
+            if (q->info.nama == namaMusic) {
+                return q;
+            }
+            q = q->next;
+        }
+    return nullptr;
+}
+
+void searchMusicAllPlaylist (listPlaylist L, string nama) {
     adrPlaylist p = L.first;
+    adrMusic q;
+    bool found = false;
+    int jumlah = 0;
+
     while (p != nullptr) {
-        adrMusic q = p->firstMusic;
+        q = p->firstMusic;
+
         while (q != nullptr) {
             if (q->info.nama == nama) {
-                return q;
+
+                cout << "\n-----------------------";
+                cout << "\nMusic ditemukan!";
+                cout << "\nPlaylist : " << p->info.nama;
+                cout << "\nNama : " << q->info.nama;
+                cout << "\nGenre : " << q->info.genre;
+                cout << "\nAuthor : " << q->info.author;
+                cout << "\n-----------------------";
+                found = true;
+                jumlah++;
             }
             q = q->next;
         }
         p = p->next;
     }
-    return nullptr;
+
+    if (!found) {
+        cout << "\nMusic tidak ditemukan!";
+    } else {
+        cout << "\nTotal music ditemukan: " << jumlah << endl;
+    }
+
 }
 
 void displayPlaylist (listPlaylist L) {
@@ -182,3 +212,121 @@ void editPlaylist (listPlaylist &L, string namaLama, string namaBaru, string gen
         cout << "Playlist berhasil diubah";
     }
 }
+
+void playMusicByPlaylist (listPlaylist L, string namaPlaylist) {
+    adrPlaylist p = searchPlaylist(L, namaPlaylist);
+
+    if (p == nullptr) {
+        cout << "Playlist tidak ditemukan!" << endl;
+
+    } else if (p->firstMusic == nullptr) {
+        cout << "Playlist masih kosong!" << endl;
+
+    } else {
+        adrMusic current = p->firstMusic;
+        char pilihan;
+
+        do {
+            cout << "\n========================";
+            cout << "\n      Now Playing       ";
+            cout << "\n========================" << endl;
+
+            cout << "Playlist : " << p->info.nama << " - " << p->info.genre << endl;
+
+            cout << "\n" << current->info.nama << " - " << current->info.author << endl;
+
+            cout << "\n========================";
+            cout << "\n[N] Next Music";
+            cout << "\n[P] Previous Music";
+            cout << "\n[Q] Quit";
+            cout << "\n========================";
+            cout << "\n Pilihan = ";
+            cin >> pilihan;
+
+            if (pilihan == 'N' || pilihan == 'n') {
+
+                if (current->next != nullptr) {
+                    current = current->next;
+                } else {
+                    current = p->firstMusic;
+                }
+
+            } else if (pilihan == 'P' || pilihan == 'p') {
+
+                if (current->prev != nullptr) {
+                    current = current->prev;
+                } else {
+                    current = p->lastMusic;
+                }
+            } else if (pilihan == 'Q' || pilihan == 'q') {
+
+                cout << "\n Keluar dari music player..." << endl;
+
+            } else {
+
+                cout << "\n Pilihan tidak valid !" << endl;
+
+            }
+        } while (pilihan != 'Q' && pilihan != 'q');
+    }
+}
+
+void playSelectedMusic (listPlaylist L, string namaPlaylist, string namaMusic) {
+    adrPlaylist p = searchPlaylist(L,namaPlaylist);
+    adrMusic current = searchMusic(L,p,namaMusic);
+
+    if (p == nullptr) {
+        cout << "Playlist tidak ditemukan!" << endl;
+    } else if (current == nullptr) {
+        cout << "Music tidak ditemukan!" << endl;
+    } else if (p->firstMusic == nullptr) {
+        cout << "Playlist masih kosong!" << endl;
+    } else {
+        char pilihan;
+
+        do {
+            cout << "\n========================";
+            cout << "\n      Now Playing       ";
+            cout << "\n========================" << endl;
+
+            cout << "Playlist : " << p->info.nama << " - " << p->info.genre << endl;
+
+            cout << "\n" << current->info.nama << " - " << current->info.author << endl;
+
+            cout << "\n========================";
+            cout << "\n[N] Next Music";
+            cout << "\n[P] Previous Music";
+            cout << "\n[Q] Quit";
+            cout << "\n========================";
+            cout << "\n Pilihan = ";
+            cin >> pilihan;
+
+            if (pilihan == 'N' || pilihan == 'n') {
+
+                if (current->next != nullptr) {
+                    current = current->next;
+                } else {
+                    current = p->firstMusic;
+                }
+
+            } else if (pilihan == 'P' || pilihan == 'p') {
+
+                if (current->prev != nullptr) {
+                    current = current->prev;
+                } else {
+                    current = p->lastMusic;
+                }
+            } else if (pilihan == 'Q' || pilihan == 'q') {
+
+                cout << "\n Keluar dari music player..." << endl;
+
+            } else {
+
+                cout << "\n Pilihan tidak valid !" << endl;
+
+            }
+        } while (pilihan != 'Q' && pilihan != 'q');
+    }
+}
+
+

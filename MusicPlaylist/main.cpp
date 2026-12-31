@@ -25,13 +25,13 @@ static void printCards(listPlaylist L) {
             i++;
         }
 
-        // Garis atas tiap kotak
+
         for (size_t k = 0; k < batch.size(); k++) {
             cout << "+" << string(boxWidth, '-') << "+  ";
         }
         cout << "\n";
 
-        // Baris 1: nomor & nama playlist
+
         for (size_t k = 0; k < batch.size(); k++) {
             string line = "#" + to_string(++idx) + " " + batch[k]->info.nama;
             if ((int)line.size() > boxWidth - 2) line = line.substr(0, boxWidth - 5) + "...";
@@ -39,7 +39,7 @@ static void printCards(listPlaylist L) {
         }
         cout << "\n";
 
-        // Baris 2: genre
+
         for (size_t k = 0; k < batch.size(); k++) {
             string line = "genre: " + batch[k]->info.genre;
             if ((int)line.size() > boxWidth - 2) line = line.substr(0, boxWidth - 5) + "...";
@@ -47,13 +47,13 @@ static void printCards(listPlaylist L) {
         }
         cout << "\n";
 
-        // Separator dalam kotak
+
         for (size_t k = 0; k < batch.size(); k++) {
             cout << "|" << string(boxWidth, '-') << "|  ";
         }
         cout << "\n";
 
-        // Hitung tinggi maksimum musik di batch ini
+
         size_t maxMusic = 1;
         for (adrPlaylist pl : batch) {
             size_t cnt = 0;
@@ -61,7 +61,7 @@ static void printCards(listPlaylist L) {
             maxMusic = max(maxMusic, cnt);
         }
 
-        // Cetak daftar musik baris per baris
+
         for (size_t row = 0; row < maxMusic; row++) {
             for (adrPlaylist pl : batch) {
                 adrMusic m = pl->firstMusic;
@@ -82,7 +82,7 @@ static void printCards(listPlaylist L) {
             cout << "\n";
         }
 
-        // Garis bawah tiap kotak
+
         for (size_t k = 0; k < batch.size(); k++) {
             cout << "+" << string(boxWidth, '-') << "+  ";
         }
@@ -94,13 +94,56 @@ int main() {
     listPlaylist L;
     createPlaylist(L);
 
+    adrPlaylist p;
+    adrMusic q;
+
+    p = createElmPlaylist("Rock" , "Rock");
+    addPlaylist(L,p);
+    p = createElmPlaylist("Pop", "Pop");
+    addPlaylist(L,p);
+    p = createElmPlaylist("suka_suka", "Mix");
+    addPlaylist(L,p);
+
+    q = createElmMusic("Creep", "Rock", "Radiohead");
+    addMusic(L,p, q, "Rock");
+    q = createElmMusic("Don't_Stop_Me_now", "Rock", "Queen");
+    addMusic(L,p, q, "Rock");
+    q = createElmMusic("Search_and_Destroy", "Rock", "Metallica");
+    addMusic(L,p, q, "Rock");
+
+    q = createElmMusic("Out_of_touch", "Pop", "Daryl_Hall");
+    addMusic(L,p, q, "Pop");
+    q = createElmMusic("Judas","Pop","Lady_gaga");
+    addMusic(L,p, q, "Pop");
+    q = createElmMusic("Firework","Pop","Katty_Perry");
+    addMusic(L,p, q, "Pop");
+
+    q = createElmMusic("Out_of_touch", "Pop", "Daryl_Hall");
+    addMusic(L,p, q, "suka_suka");
+    q = createElmMusic("Creep", "Rock", "Radiohead");
+    addMusic(L,p, q, "suka_suka");
+    q = createElmMusic("Instant Crush", "SynthPop", "Daft_Punk");
+    addMusic(L,p, q, "suka_suka");
+
     int pilihan = -1;
     while (true) {
         printCards(L);
 
-        cout << "Menu: [1] Tambah Playlist  [2] Tambah Musik  [3] Edit Playlist\n"
-             << "      [4] Hapus Musik      [5] Hapus Playlist [6] Cari Playlist  [0] Keluar\n"
-             << "Pilih: ";
+    cout << "\n============== MENU ==============\n"
+         << "[1]  Putar Playlist\n"
+         << "[2]  Putar Selected Music\n"
+         << "[3]  Tambah Playlist\n"
+         << "[4]  Tambah Musik\n"
+         << "[5]  Edit Playlist\n"
+         << "[6]  Hapus Musik\n"
+         << "[7]  Hapus Playlist\n"
+         << "[8]  Cari Playlist\n"
+         << "[9]  Cari Music pada Playlist\n"
+         << "[10] Cari Music di Seluruh Playlist\n"
+         << "[0]  Keluar\n"
+         << "==================================\n"
+         << "Pilih: ";
+
         if (!(cin >> pilihan)) {
             cin.clear();
             cin.ignore(10000, '\n');
@@ -111,6 +154,18 @@ int main() {
         if (pilihan == 0) break;
 
         if (pilihan == 1) {
+            string input;
+            cout << "Pilih Playlist yang mau diputar: ";
+            cin >> input;
+            playMusicByPlaylist(L, input);
+        } else if (pilihan == 2) {
+            string input1, input2;
+            cout << "Pilih Playlist yang mau diputar: ";
+            cin >> input1;
+            cout << "\nPilih Music yang mau diputar: ";
+            cin >> input2;
+            playSelectedMusic(L,input1,input2);
+        } else if (pilihan == 3) {
             int n;
             cout << "Jumlah playlist: ";
             cin >> n;
@@ -123,7 +178,7 @@ int main() {
                 getline(cin, genre);
                 addPlaylist(L, createElmPlaylist(nama, genre));
             }
-        } else if (pilihan == 2) {
+        } else if (pilihan == 4) {
             if (isEmptyPlaylist(L)) {
                 cout << "Buat playlist dulu.\n";
                 continue;
@@ -156,7 +211,7 @@ int main() {
                     cout << "\n";
                 }
             }
-        } else if (pilihan == 3) {
+        } else if (pilihan == 5) {
             string lama, baru, genreBaru;
             cout << "Nama playlist yang diedit: ";
             getline(cin, lama);
@@ -166,7 +221,7 @@ int main() {
             getline(cin, genreBaru);
             editPlaylist(L, lama, baru, genreBaru);
             cout << "\n";
-        } else if (pilihan == 4) {
+        } else if (pilihan == 6) {
             string target, namaMusik;
             cout << "Nama playlist: ";
             getline(cin, target);
@@ -179,13 +234,13 @@ int main() {
                 deleteMusic(pl, namaMusik);
                 cout << "\n";
             }
-        } else if (pilihan == 5) {
+        } else if (pilihan == 7) {
             string target;
             cout << "Nama playlist yang dihapus: ";
             getline(cin, target);
             deletePlaylist(L, target);
             cout << "\n";
-        } else if (pilihan == 6) {
+        } else if (pilihan == 8) {
             string cari;
             cout << "Cari playlist: ";
             getline(cin, cari);
@@ -195,8 +250,34 @@ int main() {
             } else {
                 cout << "Ditemukan: " << hasil->info.nama << " (" << hasil->info.genre << ")\n";
             }
+        } else if (pilihan == 9) {
+            string playlistTujuan, musicDicari;
+            cout << "Nama Playlist tujuan: ";
+            cin >> playlistTujuan;
+            cout << "\nNama Music yang ingin dicari: ";
+            cin >> musicDicari;
+            adrPlaylist p = searchPlaylist(L,playlistTujuan);
+            adrMusic q = searchMusic(L,p,musicDicari);
+            if (p == nullptr) {
+                cout << "\nPlaylist tidak ditemukan!";
+            } else if (q == nullptr) {
+                cout << "\nMusic tidak ditemukan!";
+            } else {
+                cout << "\nMusic Ditemukan pada playlist : " << p->info.nama;
+                cout << "\nNama Music: " << q->info.nama;
+                cout << "\nAuthor : " << q->info.author;
+                cout << "\nGenre : " << q->info.genre << endl;
+            }
+        }
+        else if (pilihan == 10) {
+            string input;
+            cout << "Nama music yang ingin dicari: ";
+            cin >> input;
+            searchMusicAllPlaylist(L, input);
         }
     }
 
     return 0;
 }
+
+
